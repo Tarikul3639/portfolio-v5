@@ -25,9 +25,9 @@ export const projects: PortfolioProject[] = [
     category: "Flagship ecommerce platform",
     year: "2026",
     summary:
-      "An end-to-end ecommerce platform connecting the customer shopping journey with the operational systems behind a retail business.",
+      "A connected ecommerce platform with customer and staff AI assistants, inventory-aware checkout, and event-driven email and WhatsApp notifications.",
     description:
-      "CommerceOS is the most ambitious product I have built: an end-to-end ecommerce platform designed as one connected system rather than a standalone online shop. I engineered three coordinated applications—a customer storefront, a staff operations dashboard, and a modular NestJS API—with PostgreSQL as the transactional source of truth. The platform brings product discovery, variants, cart, wishlist, checkout, orders, returns, inventory, purchasing, customer management, analytics, staff permissions, messaging, and store configuration into one workflow. Particular care went into the commerce core: checkout attempts are separated from final orders, inventory is reserved during payment, and verified Stripe webhook events settle successful payments through idempotent processing. The system is containerized for a consistent local environment and integrates Redis/BullMQ, Cloudinary, email, and other platform services.",
+      "CommerceOS is a full-stack retail platform built as three coordinated applications: a customer storefront, a staff operations dashboard, and a modular NestJS API backed by PostgreSQL. Beyond catalog, cart, wishlist, checkout, orders, returns, purchasing, inventory, customers, analytics and staff permissions, it includes AI assistants in both the storefront and Admin. The shared AI backend supports OpenAI, Google Gemini, Anthropic Claude and Meta provider adapters, streams responses, and exposes actor-scoped tools for product discovery, customer-owned order/cart tasks and permission-gated staff context. The platform also has an event-driven messaging system: configurable order, payment, account and inventory events can trigger SMTP email, approved Meta WhatsApp template messages, or staff-facing system notifications. Messages are persisted before Redis/BullMQ dispatch, with recorded attempts and bounded retries. The commerce core separates checkout attempts from final orders, reserves inventory during payment, and settles verified Stripe webhook events idempotently. The stack also integrates Cloudinary and Docker Compose.",
     stack: [
       "Next.js 16",
       "React 19",
@@ -53,8 +53,10 @@ export const projects: PortfolioProject[] = [
       "Complete retail workflows across catalog, variants, carts, wishlists, checkout, orders, returns, customers, inventory, suppliers, and purchasing",
       "Transaction-aware checkout with inventory reservations, verified Stripe webhook settlement, idempotency, and refund lifecycle controls",
       "Role-based staff permissions, separate customer/staff identity, activity logs, analytics, and operational settings",
-      "Redis and BullMQ infrastructure, Cloudinary media, email and messaging services, and Docker Compose development environment",
-      "Four independently maintained repositories with shared product and engineering documentation",
+      "Storefront and Admin AI assistants with OpenAI, Gemini, Claude and Meta provider adapters, streamed responses and permission-scoped tools",
+      "Configurable event-driven SMTP email and approved Meta WhatsApp template notifications for orders, payments, account lifecycle and stock events",
+      "Durable messaging outbox backed by PostgreSQL, Redis/BullMQ workers, attempt history and bounded retry handling",
+      "Cloudinary media, Docker Compose development environment and four independently maintained repositories with shared documentation",
     ],
     repos: [
       {

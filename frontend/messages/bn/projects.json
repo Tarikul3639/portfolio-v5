@@ -9,16 +9,18 @@
     "items": {
       "commerceos": {
         "category": "প্রধান ই-কমার্স প্ল্যাটফর্ম",
-        "summary": "ক্রেতার কেনাকাটার অভিজ্ঞতা থেকে শুরু করে একটি রিটেইল ব্যবসার অভ্যন্তরীণ পরিচালনা—সবকিছু যুক্ত করা পূর্ণাঙ্গ ই-কমার্স প্ল্যাটফর্ম।",
-        "description": "CommerceOS আমার তৈরি করা সবচেয়ে উচ্চাকাঙ্ক্ষী পণ্য—একটি আলাদা অনলাইন শপ নয়, বরং একটি সমন্বিত সিস্টেম হিসেবে পরিকল্পিত পূর্ণাঙ্গ ই-কমার্স প্ল্যাটফর্ম। আমি তিনটি সমন্বিত অ্যাপ্লিকেশন ইঞ্জিনিয়ার করেছি: কাস্টমার স্টোরফ্রন্ট, স্টাফ অপারেশনস ড্যাশবোর্ড এবং মডিউলার NestJS API; যেখানে PostgreSQL লেনদেনভিত্তিক ডেটার মূল উৎস। প্রোডাক্ট খোঁজা, ভ্যারিয়েন্ট, কার্ট, উইশলিস্ট, চেকআউট, অর্ডার, রিটার্ন, ইনভেন্টরি, পারচেজিং, কাস্টমার ম্যানেজমেন্ট, অ্যানালিটিক্স, স্টাফ পারমিশন, মেসেজিং ও স্টোর কনফিগারেশন—সবকিছু একই workflow-তে যুক্ত। বিশেষ গুরুত্ব দিয়েছি commerce core-এ: checkout attempt এবং final order আলাদা রাখা হয়েছে, পেমেন্ট চলাকালে inventory reserve হয়, আর যাচাইকৃত Stripe webhook event idempotent processing-এর মাধ্যমে সফল পেমেন্ট settle করে। নির্ভরযোগ্য local environment-এর জন্য সিস্টেমটি Docker Compose-এ সাজানো এবং Redis/BullMQ, Cloudinary, email-সহ বিভিন্ন platform service যুক্ত করা হয়েছে।",
+        "summary": "কাস্টমার ও স্টাফ AI assistant, inventory-aware checkout এবং event-driven email ও WhatsApp notification-সহ সমন্বিত ই-কমার্স প্ল্যাটফর্ম।",
+        "description": "CommerceOS একটি সমন্বিত full-stack retail platform, যেখানে তিনটি অ্যাপ্লিকেশন একসঙ্গে কাজ করে: customer storefront, staff operations dashboard এবং PostgreSQL-ভিত্তিক modular NestJS API। Catalog, cart, wishlist, checkout, order, return, purchasing, inventory, customer management, analytics ও staff permission-এর পাশাপাশি Storefront এবং Admin—দুই জায়গাতেই AI assistant রয়েছে। Shared AI backend OpenAI, Google Gemini, Anthropic Claude ও Meta provider adapter সমর্থন করে, streamed response দেয় এবং product discovery, নিজের order/cart-সংক্রান্ত কাজ ও permission-নিয়ন্ত্রিত staff context-এর জন্য actor-scoped tools ব্যবহার করে। এর event-driven messaging system-এ order, payment, account ও inventory event অনুযায়ী SMTP email, Meta-র approved WhatsApp template message এবং staff-facing system notification পাঠানো যায়। Message প্রথমে database-এ সংরক্ষিত হয়, এরপর Redis/BullMQ worker dispatch করে; প্রতিটি attempt ও bounded retry record করা হয়। Commerce core-এ checkout attempt ও final order আলাদা, payment চলাকালে inventory reserve হয় এবং যাচাইকৃত Stripe webhook idempotent transaction-এর মাধ্যমে payment settle করে। Cloudinary ও Docker Compose-ও platform-এর অংশ।",
         "role": "প্রোডাক্ট ডিজাইন ও ফুল-স্ট্যাক ইঞ্জিনিয়ারিং",
         "highlights": [
           "তিনটি সমন্বিত অ্যাপ্লিকেশন: কাস্টমার স্টোরফ্রন্ট, স্টাফ Admin ড্যাশবোর্ড এবং কেন্দ্রীয় REST API",
           "ক্যাটালগ, ভ্যারিয়েন্ট, কার্ট, উইশলিস্ট, চেকআউট, অর্ডার, রিটার্ন, কাস্টমার, ইনভেন্টরি, সাপ্লায়ার ও পারচেজিং workflow",
           "Inventory reservation, যাচাইকৃত Stripe webhook settlement, idempotency ও refund lifecycle-সহ transaction-aware checkout",
           "Role-based staff permission, customer/staff-এর আলাদা identity, activity log, analytics ও operational settings",
-          "Redis ও BullMQ infrastructure, Cloudinary media, email ও messaging service এবং Docker Compose development environment",
-          "সমন্বিত product ও engineering documentation-সহ চারটি আলাদা repository"
+          "Storefront ও Admin AI assistant: OpenAI, Gemini, Claude ও Meta provider, streamed response এবং permission-scoped tools",
+          "Order, payment, account lifecycle ও stock event-এর জন্য configurable SMTP email এবং approved Meta WhatsApp template notification",
+          "PostgreSQL-এ durable messaging outbox, Redis/BullMQ worker, attempt history ও bounded retry handling",
+          "Cloudinary media, Docker Compose development environment এবং shared documentation-সহ চারটি আলাদা repository"
         ]
       },
       "google-calendar-mcp": {
