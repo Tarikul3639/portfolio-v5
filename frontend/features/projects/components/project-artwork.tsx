@@ -16,7 +16,7 @@ export function ProjectArtwork({
 }) {
   return (
     <div
-      aria-hidden="true"
+      aria-hidden={detail ? undefined : true}
       className={cn(
         "group/art relative isolate flex min-h-[clamp(230px,29vw,360px)] items-end overflow-hidden p-5 sm:p-6",
         project.theme.background,
@@ -28,7 +28,7 @@ export function ProjectArtwork({
       {project.image && (
         <Image
           src={project.image}
-          alt=""
+          alt={detail ? `${project.title} interface showcase` : ""}
           fill
           sizes={
             detail
@@ -97,9 +97,13 @@ export function ProjectArtwork({
       </svg>
 
       <span className="absolute top-5 left-5 font-mono text-[.59rem] tracking-widest opacity-70 sm:top-6 sm:left-6">
-        {detail
-          ? `SELECTED PROJECT · ${project.year}`
-          : `0${(index ?? 0) + 1} / PROJECT`}
+        {project.slug === "commerceos"
+          ? detail
+            ? `FLAGSHIP PROJECT · ${project.year}`
+            : `0${(index ?? 0) + 1} / FLAGSHIP`
+          : detail
+            ? `SELECTED PROJECT · ${project.year}`
+            : `0${(index ?? 0) + 1} / PROJECT`}
       </span>
 
       <span

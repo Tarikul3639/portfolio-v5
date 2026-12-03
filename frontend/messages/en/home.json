@@ -31,9 +31,9 @@
       "viewAll": "View all technologies"
     },
     "projects": {
-      "eyebrow": "Selected work · 01—02",
+      "eyebrow": "Flagship project · 01—02",
       "headline": "A few things I've made.",
-      "description": "A selection of full-stack products shaped around clear workflows and the people who use them.",
+      "description": "CommerceOS is the flagship: a complete retail platform, alongside selected products shaped around real workflows.",
       "viewAll": "View all projects",
       "viewProject": "View project",
       "technologies": "Technologies",
@@ -52,6 +52,10 @@
       "classflow-prime": {
         "category": "Education platform",
         "summary": "A shared workspace for the details that keep a class moving."
+      },
+      "commerceos": {
+        "category": "Flagship ecommerce platform",
+        "summary": "A complete commerce system connecting the customer storefront, staff operations, and the backend that powers them."
       }
     },
     "approach": {
